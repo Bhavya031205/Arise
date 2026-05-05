@@ -1,0 +1,375 @@
+{
+  "info": {
+    "name": "ARISE API",
+    "description": "Solo Leveling themed AI companion API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000/api",
+      "type": "string"
+    },
+    {
+      "key": "accessToken",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health"
+      }
+    },
+    {
+      "name": "Auth - Register",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/register",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Hunter\", \"email\": \"hunter@test.com\", \"password\": \"password123\"}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/login",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\": \"hunter@test.com\", \"password\": \"password123\"}"
+        }
+      }
+    },
+    {
+      "name": "Auth - Refresh Token",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/auth/refresh",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"refreshToken\": \"\"}"
+        }
+      }
+    },
+    {
+      "name": "User - Get Profile",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/user/profile",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "User - Update Profile",
+      "request": {
+        "method": "PUT",
+        "url": "{{baseUrl}}/user/profile",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Updated Name\", \"age\": 25}"
+        }
+      }
+    },
+    {
+      "name": "User - Complete Onboarding",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/user/onboarding",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\": \"Hunter\", \"age\": 25, \"gender\": \"Male\", \"height_cm\": 175, \"weight_kg\": 70, \"diet_type\": \"omnivore\", \"exercise_level\": \"beginner\", \"assistant_persona\": \"Arise\", \"voice_style\": \"male_neutral\"}"
+        }
+      }
+    },
+    {
+      "name": "User - Get Rank",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/user/rank",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "User - Add XP",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/user/xp",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"delta\": 50, \"reason\": \"Quest completed\"}"
+        }
+      }
+    },
+    {
+      "name": "Quests - Get Daily",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/quests/daily",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Quests - Complete Quest",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/complete/QUEST_ID",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Quests - Create Custom",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/quests/custom",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"title\": \"Custom Quest\", \"description\": \"Do 10 burpees\", \"xp_reward\": 25, \"quest_type\": \"fitness\"}"
+        }
+      }
+    },
+    {
+      "name": "Plan - Get Workout",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plan/workout",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Plan - Get Diet",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/plan/diet",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Health - Log",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/health/log",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"log_type\": \"water\", \"value\": 8}"
+        }
+      }
+    },
+    {
+      "name": "Health - Get Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/health/stats",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Health - Log Weight",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/health/weight",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"weight\": 70.5}"
+        }
+      }
+    },
+    {
+      "name": "Health - Log Sleep",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/health/sleep",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"hours\": 8, \"quality\": 5}"
+        }
+      }
+    },
+    {
+      "name": "Assistant - Chat",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/assistant/chat",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\": \"Give me a workout tip\"}"
+        }
+      }
+    },
+    {
+      "name": "Assistant - Get History",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assistant/history",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Assistant - Clear History",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/assistant/history",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Assistant - Daily Briefing",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/assistant/briefing",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Study - Start Session",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/study/session",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"subject\": \"Mathematics\", \"duration_minutes\": 25}"
+        }
+      }
+    },
+    {
+      "name": "Study - Get Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/study/stats",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Study - Weekly Report",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/study/weekly",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "App Usage - Report",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/appusage/report",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"app_name\": \"instagram\", \"duration_minutes\": 60}"
+        }
+      }
+    },
+    {
+      "name": "App Usage - Stats",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/appusage/stats",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    },
+    {
+      "name": "Punishment - Trigger",
+      "request": {
+        "method": "POST",
+        "url": "{{baseUrl}}/punishment/trigger",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"type\": \"screen_time_overflow\", \"trigger_reason\": \"Exceeded Instagram limit\"}"
+        }
+      }
+    },
+    {
+      "name": "Punishment - Active",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/punishment/active",
+        "header": [
+          { "key": "Authorization", "value": "Bearer {{accessToken}}" }
+        ]
+      }
+    }
+  ]
+}
